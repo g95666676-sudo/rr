@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <title>Супер-кнопка</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #f0f4f8;
+      }
+      button {
+        padding: 24px 40px;
+        font-size: 20px;
+        background-color: #ff5722;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.1s, background-color 0.2s;
+      }
+      button:hover {
+        background-color: #e64a19;
+      }
+      button:active {
+        transform: scale(0.96);
+      }
+      #message {
+        margin-top: 20px;
+        font-size: 18px;
+        color: #333;
+        min-height: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <div style="text-align: center;">
+      <button id="big-button">Нажми меня!</button>
+      <div id="message"></div>
+    </div>
+
+    <script>
+      const phrases = [
+        "Ты нажал кнопку! 🎉",
+        "Сварка — это сила!",
+        "IT — тоже сила!",
+        "Сегодня отличный день для кода.",
+        "Даже маленькая кнопка — это уже проект.",
+        "Твой сайт работает! Молодец!",
+        "Попробуй нажать ещё раз — будет новая фраза.",
+        "Скоро сможешь делать сайты сложнее."
+      ];
+
+      document.getElementById('big-button').onclick = () => {
+        const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+        document.getElementById('message').innerText = randomPhrase;
+      };
+    </script>
+  </body>
+</html>
